@@ -1,0 +1,8 @@
+# 로컬 빌드와 편집기 상태는 제외한다.
+.gradle/
+build/
+out/
+.idea/
+*.iml
+*.db
+.env

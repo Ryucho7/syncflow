@@ -1,0 +1,5 @@
+# 운영체제와 관계없이 실행 스크립트 줄바꿈을 유지한다.
+* text=auto
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+*.jar binary

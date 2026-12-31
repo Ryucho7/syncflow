@@ -1,0 +1,17 @@
+// 단독 검증과 OrderFlow 본사 통합 빌드에서 같은 의존성 선언을 사용한다.
+plugins { id 'java-library' }
+group='io.github.ryucho7'
+if (System.getenv('FLOW_HOME')) layout.buildDirectory.set(file(System.getenv('FLOW_HOME')+'/'+name+'/build'))
+repositories { mavenCentral() }
+java { toolchain { languageVersion=JavaLanguageVersion.of(21) } }
+dependencies {
+    api platform('org.springframework.boot:spring-boot-dependencies:3.5.16')
+    api 'org.springframework.boot:spring-boot-starter-jdbc'
+    api 'org.springframework:spring-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    runtimeOnly 'org.xerial:sqlite-jdbc:3.49.1.0'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.compilerArgs.add('-parameters') }
+test { useJUnitPlatform() }
